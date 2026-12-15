@@ -1,0 +1,518 @@
+{
+  "sources": [
+    {
+      "id": "a5dc7b47-0879-4afd-ad3f-abafbce24328",
+      "name": "mqtt",
+      "type": "Mqtt",
+      "properties": {
+        "dataConnectionId": "41517929-f47f-4ff2-9e19-f4b869ee6ef4",
+        "serverVersion": "V5",
+        "topic": "BCDS/#"
+      }
+    }
+  ],
+  "destinations": [
+    {
+      "id": "4b26bfc1-9d86-47f5-8734-c23ffa857dfe",
+      "name": "Eventhouse",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "DirectIngestion",
+        "workspaceId": "00ba1dcf-abcb-493b-87e7-a6a8b29993a5",
+        "itemId": "d5512139-bd17-4df8-8415-dee9c837b802",
+        "tableName": "bcds_test",
+        "connectionName": null,
+        "mappingRuleName": null
+      },
+      "inputNodes": [
+        {
+          "name": "mqtt_eventstream-stream"
+        }
+      ],
+      "inputSchemas": [
+        {
+          "name": "mqtt_eventstream-stream",
+          "schema": {
+            "columns": [
+              {
+                "name": "sn",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "time",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "data",
+                "type": "Record",
+                "fields": [
+                  {
+                    "name": "acc",
+                    "type": "Record",
+                    "fields": [
+                      {
+                        "name": "x",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "y",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "z",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "unit",
+                        "type": "Nvarchar(max)",
+                        "fields": null,
+                        "items": null
+                      }
+                    ],
+                    "items": null
+                  },
+                  {
+                    "name": "gyro",
+                    "type": "Record",
+                    "fields": [
+                      {
+                        "name": "x",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "y",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "z",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "unit",
+                        "type": "Nvarchar(max)",
+                        "fields": null,
+                        "items": null
+                      }
+                    ],
+                    "items": null
+                  },
+                  {
+                    "name": "mag",
+                    "type": "Record",
+                    "fields": [
+                      {
+                        "name": "x",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "y",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "z",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "unit",
+                        "type": "Nvarchar(max)",
+                        "fields": null,
+                        "items": null
+                      }
+                    ],
+                    "items": null
+                  },
+                  {
+                    "name": "light",
+                    "type": "Record",
+                    "fields": [
+                      {
+                        "name": "value",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "unit",
+                        "type": "Nvarchar(max)",
+                        "fields": null,
+                        "items": null
+                      }
+                    ],
+                    "items": null
+                  },
+                  {
+                    "name": "temp",
+                    "type": "Record",
+                    "fields": [
+                      {
+                        "name": "value",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "unit",
+                        "type": "Nvarchar(max)",
+                        "fields": null,
+                        "items": null
+                      }
+                    ],
+                    "items": null
+                  },
+                  {
+                    "name": "pressure",
+                    "type": "Record",
+                    "fields": [
+                      {
+                        "name": "value",
+                        "type": "Float",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "unit",
+                        "type": "Nvarchar(max)",
+                        "fields": null,
+                        "items": null
+                      }
+                    ],
+                    "items": null
+                  },
+                  {
+                    "name": "humidity",
+                    "type": "Record",
+                    "fields": [
+                      {
+                        "name": "value",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "unit",
+                        "type": "Nvarchar(max)",
+                        "fields": null,
+                        "items": null
+                      }
+                    ],
+                    "items": null
+                  }
+                ],
+                "items": null
+              },
+              {
+                "name": "origin",
+                "type": "Record",
+                "fields": [
+                  {
+                    "name": "url",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  }
+                ],
+                "items": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b2dc9cc4-9651-4898-aa9e-c065eb96d34a",
+      "name": "telemetrybcds",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "ProcessedIngestion",
+        "workspaceId": "00ba1dcf-abcb-493b-87e7-a6a8b29993a5",
+        "itemId": "d5512139-bd17-4df8-8415-dee9c837b802",
+        "databaseName": "BCDS",
+        "tableName": "TelemetryBCDS",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      },
+      "inputNodes": [
+        {
+          "name": "SerializationTelemetryBcds"
+        }
+      ],
+      "inputSchemas": [
+        {
+          "name": "SerializationTelemetryBcds",
+          "schema": {
+            "columns": []
+          }
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "6704243b-9e1e-4bd1-a533-6d1206f17620",
+      "name": "mqtt_eventstream-stream",
+      "type": "DefaultStream",
+      "properties": {},
+      "inputNodes": [
+        {
+          "name": "mqtt"
+        }
+      ]
+    }
+  ],
+  "operators": [
+    {
+      "name": "SerializationTelemetryBcds",
+      "type": "SQL",
+      "inputNodes": [
+        {
+          "name": "mqtt_eventstream-stream"
+        }
+      ],
+      "properties": {
+        "query": "-- **************************************************************\n-- Here are docs to help you get started with ASAQL\n-- EventStream SQL Operator Intro - https://aka.ms/es-sql-intro\n-- SQL language reference - https://aka.ms/asaql-language-ref\n-- **************************************************************\n\nSELECT \n    sn AS SerialNamber,\n    time AS timestampUnix,\n\n    CAST(data.temp.value AS float) / 1000.0 AS TemperatureCelsius,\n    CAST(data.light.value AS float) AS LightLux,\n    CAST(data.pressure.value AS bigint) AS PressurePascal,\n    CAST(data.humidity.value AS float) AS HumidityPercent\n\n    --CAST(data.accel.x.value AS float) AS AccelX,\n    --CAST(data.accel.y.value AS float) AS AccelY,\n    --CAST(data.accel.z.value AS float) AS AccelZ\n\nINTO \n    [telemetrybcds]\n\nFROM \n    [mqtt_eventstream-stream]\n\nTIMESTAMP BY DATEADD(\n    second,\n    [time],\n    '1970-01-01T00:00:00Z'\n);\n",
+        "advancedSettings": {
+          "eventsOutOfOrderPolicy": "Drop",
+          "eventsOutOfOrderMaxDelayInSeconds": 0,
+          "eventsLateArrivalMaxDelayInSeconds": 5
+        }
+      },
+      "inputSchemas": [
+        {
+          "name": "mqtt_eventstream-stream",
+          "schema": {
+            "columns": [
+              {
+                "name": "sn",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "time",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "data",
+                "type": "Record",
+                "fields": [
+                  {
+                    "name": "acc",
+                    "type": "Record",
+                    "fields": [
+                      {
+                        "name": "x",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "y",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "z",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "unit",
+                        "type": "Nvarchar(max)",
+                        "fields": null,
+                        "items": null
+                      }
+                    ],
+                    "items": null
+                  },
+                  {
+                    "name": "gyro",
+                    "type": "Record",
+                    "fields": [
+                      {
+                        "name": "x",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "y",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "z",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "unit",
+                        "type": "Nvarchar(max)",
+                        "fields": null,
+                        "items": null
+                      }
+                    ],
+                    "items": null
+                  },
+                  {
+                    "name": "mag",
+                    "type": "Record",
+                    "fields": [
+                      {
+                        "name": "x",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "y",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "z",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "unit",
+                        "type": "Nvarchar(max)",
+                        "fields": null,
+                        "items": null
+                      }
+                    ],
+                    "items": null
+                  },
+                  {
+                    "name": "light",
+                    "type": "Record",
+                    "fields": [
+                      {
+                        "name": "value",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "unit",
+                        "type": "Nvarchar(max)",
+                        "fields": null,
+                        "items": null
+                      }
+                    ],
+                    "items": null
+                  },
+                  {
+                    "name": "temp",
+                    "type": "Record",
+                    "fields": [
+                      {
+                        "name": "value",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "unit",
+                        "type": "Nvarchar(max)",
+                        "fields": null,
+                        "items": null
+                      }
+                    ],
+                    "items": null
+                  },
+                  {
+                    "name": "pressure",
+                    "type": "Record",
+                    "fields": [
+                      {
+                        "name": "value",
+                        "type": "Float",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "unit",
+                        "type": "Nvarchar(max)",
+                        "fields": null,
+                        "items": null
+                      }
+                    ],
+                    "items": null
+                  },
+                  {
+                    "name": "humidity",
+                    "type": "Record",
+                    "fields": [
+                      {
+                        "name": "value",
+                        "type": "BigInt",
+                        "fields": null,
+                        "items": null
+                      },
+                      {
+                        "name": "unit",
+                        "type": "Nvarchar(max)",
+                        "fields": null,
+                        "items": null
+                      }
+                    ],
+                    "items": null
+                  }
+                ],
+                "items": null
+              },
+              {
+                "name": "origin",
+                "type": "Record",
+                "fields": [
+                  {
+                    "name": "url",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  }
+                ],
+                "items": null
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "compatibilityLevel": "1.1"
+}

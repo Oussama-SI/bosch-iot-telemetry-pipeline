@@ -1,0 +1,22 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "3f73075f-8b14-4818-b43d-08254b4ed3e4",
+        "clusterUri": "https://trd-j8k3neexsvmjxd1qr4.z7.kusto.fabric.microsoft.com",
+        "type": "Fabric",
+        "databaseItemId": "d5512139-bd17-4df8-8415-dee9c837b802"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "9fbb8d4f-1418-410b-8e4b-93b13018a217",
+        "content": "//***********************************************************************************************************\n// Here are two articles to help you get started with KQL:\n// KQL reference guide - https://aka.ms/KQLguide\n// SQL - KQL conversions - https://aka.ms/sqlcheatsheet\n//***********************************************************************************************************\n\nbcds_test\n| count \n\n\n.create table TelemetryBCDS (\n    SerialNumber: string,\n    TimestampUnix: long,\n    TemperatureCelsius: real,\n    LightLux: real,\n    Humidity: real,\n    TopicSource: string\n)\n\n// Use \"take\" to view a sample number of records in the table and check the data.\nYOUR_TABLE_HERE\n| take 100\n\n// See how many records are in the table.\nYOUR_TABLE_HERE\n| count\n\n// This query returns the number of ingestions per hour in the given table.\nYOUR_TABLE_HERE\n| summarize IngestionCount = count() by bin(ingestion_time(), 1h)\n\n",
+        "title": "Tab",
+        "dataSourceId": "3f73075f-8b14-4818-b43d-08254b4ed3e4"
+      }
+    ],
+    "querysetType": "Embedded"
+  }
+}
