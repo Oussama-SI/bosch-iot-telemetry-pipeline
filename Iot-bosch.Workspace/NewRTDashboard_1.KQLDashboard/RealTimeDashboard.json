@@ -107,8 +107,8 @@
       "kind": "kusto-trident",
       "name": "BCDS",
       "clusterUri": "https://trd-339ugu3pu21zkhvtbj.z5.kusto.fabric.microsoft.com",
-      "databaseArtifactId": "d5512139-bd17-4df8-8415-dee9c837b802",
-      "database": "d5512139-bd17-4df8-8415-dee9c837b802",
+      "databaseArtifactId": "63d12f51-bd5e-4795-878a-e43f4f5561e0",
+      "database": "63d12f51-bd5e-4795-878a-e43f4f5561e0",
       "workspace": "00000000-0000-0000-0000-000000000000"
     }
   ],
