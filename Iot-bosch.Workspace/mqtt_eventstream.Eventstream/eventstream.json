@@ -18,7 +18,7 @@
       "type": "Eventhouse",
       "properties": {
         "dataIngestionMode": "DirectIngestion",
-        "workspaceId": "00ba1dcf-abcb-493b-87e7-a6a8b29993a5",
+        "workspaceId": "89dc636f-2a08-457b-bb65-99f7bcbcda62",
         "itemId": "d5512139-bd17-4df8-8415-dee9c837b802",
         "tableName": "bcds_test",
         "connectionName": null,
@@ -246,7 +246,7 @@
       "type": "Eventhouse",
       "properties": {
         "dataIngestionMode": "ProcessedIngestion",
-        "workspaceId": "00ba1dcf-abcb-493b-87e7-a6a8b29993a5",
+        "workspaceId": "89dc636f-2a08-457b-bb65-99f7bcbcda62",
         "itemId": "d5512139-bd17-4df8-8415-dee9c837b802",
         "databaseName": "BCDS",
         "tableName": "TelemetryBCDS",
