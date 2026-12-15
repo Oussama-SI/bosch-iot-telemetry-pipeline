@@ -4,7 +4,7 @@
     "dataSources": [
       {
         "id": "3f73075f-8b14-4818-b43d-08254b4ed3e4",
-        "clusterUri": "https://trd-j8k3neexsvmjxd1qr4.z7.kusto.fabric.microsoft.com",
+        "clusterUri": "https://trd-339ugu3pu21zkhvtbj.z5.kusto.fabric.microsoft.com",
         "type": "Fabric",
         "databaseItemId": "d5512139-bd17-4df8-8415-dee9c837b802"
       }
