@@ -2,10 +2,10 @@
   "sources": [
     {
       "id": "a5dc7b47-0879-4afd-ad3f-abafbce24328",
-      "name": "mqtt",
+      "name": "mqtt_boach",
       "type": "Mqtt",
       "properties": {
-        "dataConnectionId": "41517929-f47f-4ff2-9e19-f4b869ee6ef4",
+        "dataConnectionId": "bf940e1b-3e87-4c49-9d15-1a8f0df32690",
         "serverVersion": "V5",
         "topic": "BCDS/#"
       }
