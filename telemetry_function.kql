@@ -1,0 +1,21 @@
+.create-or-alter function telemetryBoschSerialisation() {
+
+}
+
+
+
+.create-or-alter function TransformBoschTelemetry() {
+    RawMqttIngestion
+    | extend MacAddress = tostring(parse_path(Topic).Parts[3]) // Extrait l'adresse MAC du chemin du topic
+    | project 
+        DeviceMacAddress = MacAddress,
+        SerialNumber = tostring(Payload.sn),
+        TimestampUnix = tolong(Payload.time),
+        TemperatureCelsius = todouble(Payload.data.temp.value) / 1000.0, // Conversion mCelsius -> Celsius
+        LightLux = todouble(Payload.data.light.value),
+        PressurePascal = tolong(Payload.data.pressure.value),
+        HumidityPercent = todouble(Payload.data.humidity.value)
+}
+
+.alter table MachineTelemetry policy update @'[{"Source": "RawMqttIngestion", "Query": "TransformBoschTelemetry()", "IsEnabled": true, "IsTransactional": true}]'
+
