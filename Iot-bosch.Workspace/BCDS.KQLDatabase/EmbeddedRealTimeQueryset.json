@@ -7,14 +7,20 @@
         "clusterUri": "https://trd-339ugu3pu21zkhvtbj.z5.kusto.fabric.microsoft.com",
         "type": "Fabric",
         "databaseItemId": "d5512139-bd17-4df8-8415-dee9c837b802"
+      },
+      {
+        "id": "dc9956a0-fcb3-49f1-8893-c2bc9bcf2c63",
+        "clusterUri": "https://trd-339ugu3pu21zkhvtbj.z5.kusto.fabric.microsoft.com",
+        "type": "Fabric",
+        "databaseItemId": "c11d0dea-63d1-44de-a86f-67254766947e"
       }
     ],
     "tabs": [
       {
         "id": "9fbb8d4f-1418-410b-8e4b-93b13018a217",
-        "content": "//***********************************************************************************************************\n// Here are two articles to help you get started with KQL:\n// KQL reference guide - https://aka.ms/KQLguide\n// SQL - KQL conversions - https://aka.ms/sqlcheatsheet\n//***********************************************************************************************************\n\nbcds_test\n| count \n\n\n.create table TelemetryBCDS (\n    SerialNumber: string,\n    TimestampUnix: long,\n    TemperatureCelsius: real,\n    LightLux: real,\n    Humidity: real,\n    TopicSource: string\n)\n\n// Use \"take\" to view a sample number of records in the table and check the data.\nYOUR_TABLE_HERE\n| take 100\n\n// See how many records are in the table.\nYOUR_TABLE_HERE\n| count\n\n// This query returns the number of ingestions per hour in the given table.\nYOUR_TABLE_HERE\n| summarize IngestionCount = count() by bin(ingestion_time(), 1h)\n\n",
-        "title": "Tab",
-        "dataSourceId": "3f73075f-8b14-4818-b43d-08254b4ed3e4"
+        "content": "//***********************************************************************************************************\n// Here are two articles to help you get started with KQL:\n// KQL reference guide - https://aka.ms/KQLguide\n// SQL - KQL conversions - https://aka.ms/sqlcheatsheet\n//***********************************************************************************************************\n\nbcds_test\n| count \n\n.drop table TelemetryBCDS \n\n.create-merge table TelemetryBCDS (\n    device_sn: string,\n    event_time: datetime,\n    accelerometer_cord: dynamic,\n    gyroscope_cord: dynamic,\n    magnetometer_cord: dynamic,\n    light_lux: real,\n    temperature_celsius: real,\n    pressure_pascal: real,\n    humidity_rh: real,\n    source_broker: string\n)\n\n.alter-merge table TelemetryBCDS policy ingestionbatching\n@'{\"MaximumBatchingTimeSpan\":\"00:00:10\",\"MaximumNumberOfItems\":500,\"MaximumRawDataSizeMB\":1024}'\n\n// This query returns the number of ingestions per hour in the given table.\nYOUR_TABLE_HERE\n| summarize IngestionCount = count() by bin(ingestion_time(), 1h)\n\n",
+        "title": "TelemetryBCDS_DDL",
+        "dataSourceId": "dc9956a0-fcb3-49f1-8893-c2bc9bcf2c63"
       }
     ],
     "querysetType": "Embedded"

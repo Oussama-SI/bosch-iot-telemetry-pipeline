@@ -7,4 +7,4 @@
 ```
 [{"Properties":{"Path":"$['sn']"},"column":"sn","datatype":""},{"Properties":{"Path":"$['time']","Transform":"DateTimeFromUnixSeconds"},"column":"time","datatype":""},{"Properties":{"Path":"$['data']"},"column":"data","datatype":""},{"Properties":{"Path":"$['origin']"},"column":"origin","datatype":""}]
 ```
-.create-merge table TelemetryBCDS (SerialNamber:string, timestampUnix:datetime, DeviceMacAddress:string, SerialNumber:string, TimestampUnix:long, TemperatureCelsius:real, LightLux:real, PressurePascal:long, HumidityPercent:real) 
+.create-merge table TelemetryBCDS (device_sn:string, event_time:datetime, accelerometer_cord:dynamic, gyroscope_cord:dynamic, magnetometer_cord:dynamic, light_lux:real, temperature_celsius:real, pressure_pascal:real, humidity_rh:real, source_broker:string) 
