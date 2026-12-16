@@ -1,0 +1,10 @@
+// KQL script
+// Use management commands in this script to configure your database items, such as tables, functions, materialized views, and more.
+
+
+.create-merge table bcds_test (sn:string, ['time']:datetime, data:dynamic, origin:dynamic) 
+.create-or-alter table bcds_test ingestion json mapping 'bcds_test_mapping'
+```
+[{"Properties":{"Path":"$['sn']"},"column":"sn","datatype":""},{"Properties":{"Path":"$['time']","Transform":"DateTimeFromUnixSeconds"},"column":"time","datatype":""},{"Properties":{"Path":"$['data']"},"column":"data","datatype":""},{"Properties":{"Path":"$['origin']"},"column":"origin","datatype":""}]
+```
+.create-merge table TelemetryBCDS (device_sn:string, event_time:datetime, accelerometer_cord:dynamic, gyroscope_cord:dynamic, magnetometer_cord:dynamic, light_lux:real, temperature_celsius:real, pressure_pascal:real, humidity_rh:real, source_broker:string) 
