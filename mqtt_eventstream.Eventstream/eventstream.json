@@ -1,0 +1,88 @@
+{
+  "sources": [
+    {
+      "id": "8a7a2274-0796-4b5f-ae13-28e24aaa8561",
+      "name": "mqtt_bosch",
+      "type": "Mqtt",
+      "properties": {
+        "dataConnectionId": "bf940e1b-3e87-4c49-9d15-1a8f0df32690",
+        "serverVersion": "V5",
+        "topic": "BCDS/#"
+      }
+    }
+  ],
+  "destinations": [
+    {
+      "id": "a12f69b9-0be9-47e4-9a82-7542982891ba",
+      "name": "BCDS_Eventhouse",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "ProcessedIngestion",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemId": "d5512139-bd17-4df8-8415-dee9c837b802",
+        "databaseName": "BCDS",
+        "tableName": "TelemetryBCDS",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      },
+      "inputNodes": [
+        {
+          "name": "teleetries_serialization"
+        }
+      ],
+      "inputSchemas": [
+        {
+          "name": "teleetries_serialization",
+          "schema": {
+            "columns": []
+          }
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "cc1dad0c-0378-4192-ac93-214f8c63cfb2",
+      "name": "mqtt_eventstream-stream",
+      "type": "DefaultStream",
+      "properties": {},
+      "inputNodes": [
+        {
+          "name": "mqtt_bosch"
+        }
+      ]
+    }
+  ],
+  "operators": [
+    {
+      "name": "teleetries_serialization",
+      "type": "SQL",
+      "inputNodes": [
+        {
+          "name": "mqtt_eventstream-stream"
+        }
+      ],
+      "properties": {
+        "query": "SELECT\n    sn AS device_sn,\n    DATEADD(SECOND, time, '1970-01-01') AS event_time,\n\n    data.acc AS accelerometer_cord,\n    data.gyro AS gyroscope_cord,\n    data.mag AS magnetometer_cord,\n\n    CAST(data.light.value AS FLOAT) / 1000 AS light_lux,\n    CAST(data.temp.value AS FLOAT) / 1000 AS temperature_celsius,\n\n    CAST(data.pressure.value AS FLOAT) AS pressure_pascal,\n--    CAST(data.pressure.value AS INTEGER) AS pressure_pascal_int,\n\n    CAST(data.humidity.value AS FLOAT) AS humidity_rh,\n\n    origin AS source_broker\n\nINTO [BCDS_Eventhouse]\nFROM [mqtt_eventstream-stream]",
+        "advancedSettings": {
+          "eventsOutOfOrderPolicy": "Drop",
+          "eventsOutOfOrderMaxDelayInSeconds": 0,
+          "eventsLateArrivalMaxDelayInSeconds": 5
+        }
+      },
+      "inputSchemas": [
+        {
+          "name": "mqtt_eventstream-stream",
+          "schema": {
+            "columns": []
+          }
+        }
+      ]
+    }
+  ],
+  "compatibilityLevel": "1.1"
+}
